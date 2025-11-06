@@ -5,13 +5,7 @@ import { Lot, MatierePremiere } from '@/app/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { NativeSelect } from '@/components/ui/native-select';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Table,
@@ -151,19 +145,18 @@ export default function LotTable({ refreshTrigger }: LotTableProps) {
             {/* Filtre Matière Première */}
             <div className="space-y-2">
               <Label htmlFor="filtreMatiere">Filtrer par matière</Label>
-              <Select value={filtreMatiere} onValueChange={setFiltreMatiere}>
-                <SelectTrigger id="filtreMatiere">
-                  <SelectValue placeholder="Toutes les matières" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Toutes les matières</SelectItem>
-                  {matieresPremieresOptions.map((matiere) => (
-                    <SelectItem key={matiere} value={matiere}>
-                      {matiere.charAt(0).toUpperCase() + matiere.slice(1)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <NativeSelect
+                id="filtreMatiere"
+                value={filtreMatiere}
+                onChange={(e) => setFiltreMatiere(e.target.value)}
+              >
+                <option value="">Toutes les matières</option>
+                {matieresPremieresOptions.map((matiere) => (
+                  <option key={matiere} value={matiere}>
+                    {matiere.charAt(0).toUpperCase() + matiere.slice(1)}
+                  </option>
+                ))}
+              </NativeSelect>
             </div>
 
             {/* Filtre Date */}

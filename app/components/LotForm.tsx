@@ -5,13 +5,7 @@ import { MatierePremiere, LotFormData } from '@/app/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { NativeSelect } from '@/components/ui/native-select';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface LotFormProps {
@@ -95,23 +89,20 @@ export default function LotForm({ onLotAdded }: LotFormProps) {
             <Label htmlFor="matierePremiere">
               Matière Première <span className="text-red-500">*</span>
             </Label>
-            <Select
+            <NativeSelect
+              id="matierePremiere"
               value={formData.matierePremiere}
-              onValueChange={(value) =>
-                setFormData({ ...formData, matierePremiere: value as MatierePremiere })
+              onChange={(e) =>
+                setFormData({ ...formData, matierePremiere: e.target.value as MatierePremiere })
               }
+              required
             >
-              <SelectTrigger id="matierePremiere">
-                <SelectValue placeholder="Sélectionner une matière première" />
-              </SelectTrigger>
-              <SelectContent>
-                {matieresPremieresOptions.map((matiere) => (
-                  <SelectItem key={matiere} value={matiere}>
-                    {matiere.charAt(0).toUpperCase() + matiere.slice(1)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              {matieresPremieresOptions.map((matiere) => (
+                <option key={matiere} value={matiere}>
+                  {matiere.charAt(0).toUpperCase() + matiere.slice(1)}
+                </option>
+              ))}
+            </NativeSelect>
           </div>
 
           {/* Numéro de Lot */}
