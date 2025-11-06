@@ -4,7 +4,13 @@ Application web de traçabilité des lots de matières premières pour boulanger
 
 ## Fonctionnalités
 
-### Enregistrement de Lots
+### Page d'Accueil (/)
+- Présentation du produit avec design moderne
+- Navigation rapide vers les fonctionnalités principales
+- Affichage des matières premières suivies
+- Mise en avant des caractéristiques clés
+
+### Enregistrement de Lots (/lots/enter)
 - Formulaire intuitif pour enregistrer un nouveau lot
 - Sélection de la matière première (farine, œufs, sel, levure, beurre, eau, sucre)
 - Saisie du numéro de lot (obligatoire)
@@ -12,8 +18,9 @@ Application web de traçabilité des lots de matières premières pour boulanger
 - Date automatique (date du jour)
 - Validation côté client
 - Messages de succès/erreur clairs
+- Redirection automatique vers l'historique après enregistrement
 
-### Consultation des Lots
+### Consultation des Lots (/lots)
 - Tableau d'historique complet des lots enregistrés
 - Tri automatique par date décroissante
 - **Filtres disponibles :**
@@ -22,6 +29,7 @@ Application web de traçabilité des lots de matières premières pour boulanger
   - Recherche par numéro de lot
 - Interface responsive (mobile-first)
 - Compteur de lots affichés
+- Bouton d'accès rapide pour enregistrer un nouveau lot
 
 ## Stack Technique
 
@@ -38,18 +46,30 @@ bakery-traceability/
 ├── app/
 │   ├── api/
 │   │   └── lots/
-│   │       └── route.ts          # API GET/POST pour les lots
+│   │       └── route.ts           # API GET/POST pour les lots
 │   ├── components/
 │   │   ├── LotForm.tsx            # Formulaire d'enregistrement
-│   │   └── LotTable.tsx           # Tableau avec filtres
+│   │   ├── LotTable.tsx           # Tableau avec filtres
+│   │   └── Navigation.tsx         # Composant de navigation
+│   ├── lots/
+│   │   ├── page.tsx               # Page historique des lots
+│   │   └── enter/
+│   │       └── page.tsx           # Page formulaire nouveau lot
 │   ├── types/
 │   │   └── index.ts               # Types TypeScript
-│   └── page.tsx                   # Page principale
+│   ├── layout.tsx                 # Layout principal
+│   └── page.tsx                   # Page d'accueil
 ├── data/
 │   └── lots.csv                   # Données des lots (créé automatiquement)
 └── docs/
     └── PRD.md                     # Spécifications du projet
 ```
+
+## Routes de l'Application
+
+- **`/`** - Page d'accueil avec présentation du produit
+- **`/lots`** - Historique et consultation des lots avec filtres
+- **`/lots/enter`** - Formulaire d'enregistrement d'un nouveau lot
 
 ## Installation
 
@@ -76,20 +96,29 @@ http://localhost:3000
 
 ## Utilisation
 
+### Navigation
+L'application comprend 3 pages principales accessibles via la navigation :
+- **Accueil** : Page de présentation
+- **Historique** : Consultation des lots
+- **Nouveau Lot** : Enregistrement d'un lot
+
 ### Enregistrer un Lot
-1. Sélectionner la matière première dans le menu déroulant
-2. Saisir le numéro de lot (ex: LOT-2024-001)
-3. Optionnellement, saisir la quantité (ex: 25 kg)
-4. Cliquer sur "Enregistrer"
-5. Le formulaire se réinitialise automatiquement après succès
+1. Accéder à la page `/lots/enter` ou cliquer sur "Enregistrer un lot" depuis l'accueil
+2. Sélectionner la matière première dans le menu déroulant
+3. Saisir le numéro de lot (ex: LOT-2024-001)
+4. Optionnellement, saisir la quantité (ex: 25 kg)
+5. Cliquer sur "Enregistrer"
+6. Après succès, redirection automatique vers la page d'historique
 
 ### Consulter et Filtrer les Lots
-1. Le tableau affiche tous les lots par ordre de date décroissante
-2. Utiliser les filtres pour affiner la recherche :
+1. Accéder à la page `/lots` ou cliquer sur "Consulter l'historique" depuis l'accueil
+2. Le tableau affiche tous les lots par ordre de date décroissante
+3. Utiliser les filtres pour affiner la recherche :
    - **Filtrer par matière :** Sélectionner une matière première
    - **Filtrer par date :** Sélectionner une date spécifique
    - **Rechercher :** Taper un numéro de lot (recherche partielle)
-3. Cliquer sur "Réinitialiser les filtres" pour tout effacer
+4. Cliquer sur "Réinitialiser les filtres" pour tout effacer
+5. Bouton "Nouveau lot" disponible pour ajouter rapidement un lot
 
 ## API Endpoints
 
