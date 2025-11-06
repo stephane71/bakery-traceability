@@ -2,6 +2,25 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { Lot, MatierePremiere } from '@/app/types';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 
 interface LotTableProps {
   refreshTrigger: number;
@@ -101,144 +120,127 @@ export default function LotTable({ refreshTrigger }: LotTableProps) {
 
   if (isLoading) {
     return (
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <div className="flex justify-center items-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-        </div>
-      </div>
+      <Card>
+        <CardContent className="flex justify-center items-center h-64 pt-6">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+        </CardContent>
+      </Card>
     );
   }
 
   if (error) {
     return (
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <div className="text-red-600 text-center">{error}</div>
-      </div>
+      <Card>
+        <CardContent className="pt-6">
+          <div className="text-destructive text-center">{error}</div>
+        </CardContent>
+      </Card>
     );
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-2xl font-bold mb-6 text-gray-800">Historique des Lots</h2>
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-2xl">Historique des Lots</CardTitle>
+        <CardDescription>Consultez et filtrez tous les lots enregistrés</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        {/* Filtres */}
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Filtre Matière Première */}
+            <div className="space-y-2">
+              <Label htmlFor="filtreMatiere">Filtrer par matière</Label>
+              <Select value={filtreMatiere} onValueChange={setFiltreMatiere}>
+                <SelectTrigger id="filtreMatiere">
+                  <SelectValue placeholder="Toutes les matières" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Toutes les matières</SelectItem>
+                  {matieresPremieresOptions.map((matiere) => (
+                    <SelectItem key={matiere} value={matiere}>
+                      {matiere.charAt(0).toUpperCase() + matiere.slice(1)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
-      {/* Filtres */}
-      <div className="mb-6 space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Filtre Matière Première */}
-          <div>
-            <label htmlFor="filtreMatiere" className="block text-sm font-medium text-gray-700 mb-2">
-              Filtrer par matière
-            </label>
-            <select
-              id="filtreMatiere"
-              value={filtreMatiere}
-              onChange={(e) => setFiltreMatiere(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            >
-              <option value="">Toutes les matières</option>
-              {matieresPremieresOptions.map((matiere) => (
-                <option key={matiere} value={matiere}>
-                  {matiere.charAt(0).toUpperCase() + matiere.slice(1)}
-                </option>
-              ))}
-            </select>
+            {/* Filtre Date */}
+            <div className="space-y-2">
+              <Label htmlFor="filtreDate">Filtrer par date</Label>
+              <Input
+                type="date"
+                id="filtreDate"
+                value={filtreDate}
+                onChange={(e) => setFiltreDate(e.target.value)}
+              />
+            </div>
+
+            {/* Recherche Numéro */}
+            <div className="space-y-2">
+              <Label htmlFor="rechercheNumero">Rechercher par n° de lot</Label>
+              <Input
+                type="text"
+                id="rechercheNumero"
+                value={rechercheNumero}
+                onChange={(e) => setRechercheNumero(e.target.value)}
+                placeholder="Ex: LOT-2024"
+              />
+            </div>
           </div>
 
-          {/* Filtre Date */}
-          <div>
-            <label htmlFor="filtreDate" className="block text-sm font-medium text-gray-700 mb-2">
-              Filtrer par date
-            </label>
-            <input
-              type="date"
-              id="filtreDate"
-              value={filtreDate}
-              onChange={(e) => setFiltreDate(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
-          </div>
-
-          {/* Recherche Numéro */}
-          <div>
-            <label htmlFor="rechercheNumero" className="block text-sm font-medium text-gray-700 mb-2">
-              Rechercher par n° de lot
-            </label>
-            <input
-              type="text"
-              id="rechercheNumero"
-              value={rechercheNumero}
-              onChange={(e) => setRechercheNumero(e.target.value)}
-              placeholder="Ex: LOT-2024"
-              className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
-          </div>
+          {/* Bouton Reset */}
+          {(filtreMatiere || filtreDate || rechercheNumero) && (
+            <Button variant="link" onClick={resetFiltres} className="px-0">
+              Réinitialiser les filtres
+            </Button>
+          )}
         </div>
 
-        {/* Bouton Reset */}
-        {(filtreMatiere || filtreDate || rechercheNumero) && (
-          <button
-            onClick={resetFiltres}
-            className="text-sm text-blue-600 hover:text-blue-800 underline"
-          >
-            Réinitialiser les filtres
-          </button>
-        )}
-      </div>
+        {/* Tableau */}
+        <div className="rounded-md border">
+          {lotsFiltres.length === 0 ? (
+            <div className="text-center text-muted-foreground py-8">
+              {lots.length === 0
+                ? 'Aucun lot enregistré pour le moment'
+                : 'Aucun lot ne correspond aux filtres'}
+            </div>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Matière Première</TableHead>
+                  <TableHead>N° de Lot</TableHead>
+                  <TableHead>Quantité</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {lotsFiltres.map((lot, index) => (
+                  <TableRow key={index}>
+                    <TableCell>{formatDate(lot.date)}</TableCell>
+                    <TableCell>
+                      {lot.matierePremiere.charAt(0).toUpperCase() + lot.matierePremiere.slice(1)}
+                    </TableCell>
+                    <TableCell className="font-medium">{lot.numeroLot}</TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {lot.quantite || '-'}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+        </div>
 
-      {/* Tableau */}
-      <div className="overflow-x-auto">
-        {lotsFiltres.length === 0 ? (
-          <div className="text-center text-gray-500 py-8">
-            {lots.length === 0
-              ? 'Aucun lot enregistré pour le moment'
-              : 'Aucun lot ne correspond aux filtres'}
-          </div>
-        ) : (
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Date
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Matière Première
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  N° de Lot
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Quantité
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {lotsFiltres.map((lot, index) => (
-                <tr key={index} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {formatDate(lot.date)}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    {lot.matierePremiere.charAt(0).toUpperCase() + lot.matierePremiere.slice(1)}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                    {lot.numeroLot}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {lot.quantite || '-'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </div>
-
-      {/* Compteur */}
-      <div className="mt-4 text-sm text-gray-600 text-right">
-        {lotsFiltres.length} lot{lotsFiltres.length > 1 ? 's' : ''} affiché
-        {lotsFiltres.length > 1 ? 's' : ''}
-        {lotsFiltres.length !== lots.length && ` sur ${lots.length} au total`}
-      </div>
-    </div>
+        {/* Compteur */}
+        <div className="text-sm text-muted-foreground text-right">
+          {lotsFiltres.length} lot{lotsFiltres.length > 1 ? 's' : ''} affiché
+          {lotsFiltres.length > 1 ? 's' : ''}
+          {lotsFiltres.length !== lots.length && ` sur ${lots.length} au total`}
+        </div>
+      </CardContent>
+    </Card>
   );
 }

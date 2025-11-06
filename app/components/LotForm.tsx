@@ -2,6 +2,17 @@
 
 import { useState, FormEvent } from 'react';
 import { MatierePremiere, LotFormData } from '@/app/types';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 interface LotFormProps {
   onLotAdded: () => void;
@@ -72,85 +83,85 @@ export default function LotForm({ onLotAdded }: LotFormProps) {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-      <h2 className="text-2xl font-bold mb-6 text-gray-800">Nouveau Lot</h2>
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Matière Première */}
-        <div>
-          <label htmlFor="matierePremiere" className="block text-sm font-medium text-gray-700 mb-2">
-            Matière Première <span className="text-red-500">*</span>
-          </label>
-          <select
-            id="matierePremiere"
-            value={formData.matierePremiere}
-            onChange={(e) =>
-              setFormData({ ...formData, matierePremiere: e.target.value as MatierePremiere })
-            }
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            required
-          >
-            {matieresPremieresOptions.map((matiere) => (
-              <option key={matiere} value={matiere}>
-                {matiere.charAt(0).toUpperCase() + matiere.slice(1)}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Numéro de Lot */}
-        <div>
-          <label htmlFor="numeroLot" className="block text-sm font-medium text-gray-700 mb-2">
-            Numéro de Lot <span className="text-red-500">*</span>
-          </label>
-          <input
-            type="text"
-            id="numeroLot"
-            value={formData.numeroLot}
-            onChange={(e) => setFormData({ ...formData, numeroLot: e.target.value })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="Ex: LOT-2024-001"
-            required
-          />
-        </div>
-
-        {/* Quantité (optionnel) */}
-        <div>
-          <label htmlFor="quantite" className="block text-sm font-medium text-gray-700 mb-2">
-            Quantité <span className="text-gray-400 text-xs">(optionnel)</span>
-          </label>
-          <input
-            type="text"
-            id="quantite"
-            value={formData.quantite}
-            onChange={(e) => setFormData({ ...formData, quantite: e.target.value })}
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="Ex: 25 kg"
-          />
-        </div>
-
-        {/* Message de succès/erreur */}
-        {message && (
-          <div
-            className={`p-4 rounded-md ${
-              message.type === 'success'
-                ? 'bg-green-50 text-green-800 border border-green-200'
-                : 'bg-red-50 text-red-800 border border-red-200'
-            }`}
-          >
-            {message.text}
+    <Card className="mb-8">
+      <CardHeader>
+        <CardTitle className="text-2xl">Nouveau Lot</CardTitle>
+        <CardDescription>Enregistrez un nouveau lot de matière première</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Matière Première */}
+          <div className="space-y-2">
+            <Label htmlFor="matierePremiere">
+              Matière Première <span className="text-red-500">*</span>
+            </Label>
+            <Select
+              value={formData.matierePremiere}
+              onValueChange={(value) =>
+                setFormData({ ...formData, matierePremiere: value as MatierePremiere })
+              }
+            >
+              <SelectTrigger id="matierePremiere">
+                <SelectValue placeholder="Sélectionner une matière première" />
+              </SelectTrigger>
+              <SelectContent>
+                {matieresPremieresOptions.map((matiere) => (
+                  <SelectItem key={matiere} value={matiere}>
+                    {matiere.charAt(0).toUpperCase() + matiere.slice(1)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
-        )}
 
-        {/* Bouton Enregistrer */}
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-md transition-colors disabled:bg-blue-300 disabled:cursor-not-allowed"
-        >
-          {isLoading ? 'Enregistrement...' : 'Enregistrer'}
-        </button>
-      </form>
-    </div>
+          {/* Numéro de Lot */}
+          <div className="space-y-2">
+            <Label htmlFor="numeroLot">
+              Numéro de Lot <span className="text-red-500">*</span>
+            </Label>
+            <Input
+              type="text"
+              id="numeroLot"
+              value={formData.numeroLot}
+              onChange={(e) => setFormData({ ...formData, numeroLot: e.target.value })}
+              placeholder="Ex: LOT-2024-001"
+              required
+            />
+          </div>
+
+          {/* Quantité (optionnel) */}
+          <div className="space-y-2">
+            <Label htmlFor="quantite">
+              Quantité <span className="text-muted-foreground text-xs">(optionnel)</span>
+            </Label>
+            <Input
+              type="text"
+              id="quantite"
+              value={formData.quantite}
+              onChange={(e) => setFormData({ ...formData, quantite: e.target.value })}
+              placeholder="Ex: 25 kg"
+            />
+          </div>
+
+          {/* Message de succès/erreur */}
+          {message && (
+            <div
+              className={`p-4 rounded-lg border ${
+                message.type === 'success'
+                  ? 'bg-green-50 text-green-900 border-green-200'
+                  : 'bg-red-50 text-red-900 border-red-200'
+              }`}
+            >
+              {message.text}
+            </div>
+          )}
+
+          {/* Bouton Enregistrer */}
+          <Button type="submit" disabled={isLoading} className="w-full" size="lg">
+            {isLoading ? 'Enregistrement...' : 'Enregistrer'}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   );
 }
