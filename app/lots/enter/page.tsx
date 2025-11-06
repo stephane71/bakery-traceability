@@ -60,10 +60,6 @@ export default function EnterLotPage() {
             <li>• La date est automatiquement définie à aujourd'hui</li>
             <li>• Le numéro de lot est obligatoire</li>
             <li>
-              • La quantité est optionnelle mais recommandée pour un meilleur
-              suivi
-            </li>
-            <li>
               • Après enregistrement, vous serez redirigé vers la page
               d'historique des lots
             </li>

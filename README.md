@@ -14,7 +14,6 @@ Application web de traçabilité des lots de matières premières pour boulanger
 - Formulaire intuitif pour enregistrer un nouveau lot
 - Sélection de la matière première (farine, œufs, sel, levure, beurre, eau, sucre)
 - Saisie du numéro de lot (obligatoire)
-- Saisie de la quantité (optionnelle)
 - Date automatique (date du jour)
 - Validation côté client
 - Messages de succès/erreur clairs
@@ -106,9 +105,8 @@ L'application comprend 3 pages principales accessibles via la navigation :
 1. Accéder à la page `/lots/enter` ou cliquer sur "Enregistrer un lot" depuis l'accueil
 2. Sélectionner la matière première dans le menu déroulant
 3. Saisir le numéro de lot (ex: LOT-2024-001)
-4. Optionnellement, saisir la quantité (ex: 25 kg)
-5. Cliquer sur "Enregistrer"
-6. Après succès, redirection automatique vers la page d'historique
+4. Cliquer sur "Enregistrer"
+5. Après succès, redirection automatique vers la page d'historique
 
 ### Consulter et Filtrer les Lots
 1. Accéder à la page `/lots` ou cliquer sur "Consulter l'historique" depuis l'accueil
@@ -133,8 +131,7 @@ Récupère tous les lots enregistrés
     {
       "date": "2024-01-15",
       "matierePremiere": "farine",
-      "numeroLot": "LOT-2024-001",
-      "quantite": "25 kg"
+      "numeroLot": "LOT-2024-001"
     }
   ]
 }
@@ -147,8 +144,7 @@ Ajoute un nouveau lot
 ```json
 {
   "matierePremiere": "farine",
-  "numeroLot": "LOT-2024-001",
-  "quantite": "25 kg"
+  "numeroLot": "LOT-2024-001"
 }
 ```
 
@@ -159,8 +155,7 @@ Ajoute un nouveau lot
   "data": {
     "date": "2024-01-15",
     "matierePremiere": "farine",
-    "numeroLot": "LOT-2024-001",
-    "quantite": "25 kg"
+    "numeroLot": "LOT-2024-001"
   }
 }
 ```
@@ -169,7 +164,7 @@ Ajoute un nouveau lot
 
 - Les données sont stockées dans `data/lots.csv`
 - Le fichier CSV est créé automatiquement au premier enregistrement
-- Format CSV : `date,matiere_premiere,numero_lot,quantite`
+- Format CSV : `date,matiere_premiere,numero_lot`
 - Les virgules dans les données sont échappées correctement
 - Le fichier CSV est exclu du versioning Git (voir `.gitignore`)
 

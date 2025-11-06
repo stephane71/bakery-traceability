@@ -206,7 +206,6 @@ export default function LotTable({ refreshTrigger }: LotTableProps) {
                   <TableHead>Date</TableHead>
                   <TableHead>Matière Première</TableHead>
                   <TableHead>N° de Lot</TableHead>
-                  <TableHead>Quantité</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -217,9 +216,6 @@ export default function LotTable({ refreshTrigger }: LotTableProps) {
                       {lot.matierePremiere.charAt(0).toUpperCase() + lot.matierePremiere.slice(1)}
                     </TableCell>
                     <TableCell className="font-medium">{lot.numeroLot}</TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {lot.quantite || '-'}
-                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>

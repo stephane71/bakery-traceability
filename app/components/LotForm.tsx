@@ -26,7 +26,6 @@ export default function LotForm({ onLotAdded }: LotFormProps) {
   const [formData, setFormData] = useState<LotFormData>({
     matierePremiere: 'farine',
     numeroLot: '',
-    quantite: '',
   });
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(
@@ -42,7 +41,6 @@ export default function LotForm({ onLotAdded }: LotFormProps) {
       const dataToSend = {
         matierePremiere: formData.matierePremiere,
         numeroLot: formData.numeroLot,
-        quantite: formData.quantite || undefined,
       };
 
       const response = await fetch('/api/lots', {
@@ -61,7 +59,6 @@ export default function LotForm({ onLotAdded }: LotFormProps) {
         setFormData({
           matierePremiere: 'farine',
           numeroLot: '',
-          quantite: '',
         });
         // Notifier le parent pour rafraîchir la liste
         onLotAdded();
@@ -117,20 +114,6 @@ export default function LotForm({ onLotAdded }: LotFormProps) {
               onChange={(e) => setFormData({ ...formData, numeroLot: e.target.value })}
               placeholder="Ex: LOT-2024-001"
               required
-            />
-          </div>
-
-          {/* Quantité (optionnel) */}
-          <div className="space-y-2">
-            <Label htmlFor="quantite">
-              Quantité <span className="text-muted-foreground text-xs">(optionnel)</span>
-            </Label>
-            <Input
-              type="text"
-              id="quantite"
-              value={formData.quantite}
-              onChange={(e) => setFormData({ ...formData, quantite: e.target.value })}
-              placeholder="Ex: 25 kg"
             />
           </div>
 

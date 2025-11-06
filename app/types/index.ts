@@ -11,13 +11,11 @@ export interface Lot {
   date: string; // Format ISO: YYYY-MM-DD
   matierePremiere: MatierePremiere;
   numeroLot: string;
-  quantite?: string; // Optionnel
 }
 
 export interface LotFormData {
   matierePremiere: MatierePremiere;
   numeroLot: string;
-  quantite?: string;
 }
 
 export interface ApiResponse<T> {

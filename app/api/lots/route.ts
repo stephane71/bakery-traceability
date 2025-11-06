@@ -4,7 +4,7 @@ import path from 'path';
 import { Lot, LotFormData, ApiResponse } from '@/app/types';
 
 const CSV_FILE_PATH = path.join(process.cwd(), 'data', 'lots.csv');
-const CSV_HEADER = 'date,matiere_premiere,numero_lot,quantite\n';
+const CSV_HEADER = 'date,matiere_premiere,numero_lot\n';
 
 /**
  * Assure que le fichier CSV existe, sinon le crée avec l'en-tête
@@ -82,13 +82,12 @@ export async function GET(request: NextRequest): Promise<NextResponse<ApiRespons
     const dataLines = lines.slice(1);
 
     const lots: Lot[] = dataLines.map(line => {
-      const [date, matierePremiere, numeroLot, quantite] = parseCsvLine(line);
+      const [date, matierePremiere, numeroLot] = parseCsvLine(line);
 
       return {
         date,
         matierePremiere: matierePremiere as Lot['matierePremiere'],
         numeroLot,
-        quantite: quantite || undefined,
       };
     });
 
@@ -134,7 +133,6 @@ export async function POST(request: NextRequest): Promise<NextResponse<ApiRespon
       date: dateAujourdhui,
       matierePremiere: body.matierePremiere,
       numeroLot: body.numeroLot,
-      quantite: body.quantite || undefined,
     };
 
     // Préparer la ligne CSV
@@ -142,7 +140,6 @@ export async function POST(request: NextRequest): Promise<NextResponse<ApiRespon
       escapeCsvValue(nouveauLot.date),
       escapeCsvValue(nouveauLot.matierePremiere),
       escapeCsvValue(nouveauLot.numeroLot),
-      escapeCsvValue(nouveauLot.quantite || ''),
     ].join(',') + '\n';
 
     // Ajouter la ligne au fichier CSV
